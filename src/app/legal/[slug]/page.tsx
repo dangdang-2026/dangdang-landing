@@ -52,7 +52,9 @@ function ClauseBlock({ clause, id }: { clause: LegalClause; id: string }) {
                 >
                   {row.label}
                 </th>
-                <td className="px-4 py-3.5 leading-[1.7] text-grey-700">{row.value}</td>
+                <td className="px-4 py-3.5 leading-[1.7] whitespace-pre-line text-grey-700">
+                  {row.value}
+                </td>
               </tr>
             ))}
           </tbody>
