@@ -1,3 +1,4 @@
+import AutoScrollToggle from '@/components/layout/AutoScrollToggle';
 import FloatingNav from '@/components/layout/FloatingNav';
 import Footer from '@/components/layout/Footer';
 import HeadingMotion from '@/components/motion/HeadingMotion';
@@ -32,6 +33,7 @@ export default function HomePage() {
         <PromotionSection />
       </main>
       <Footer />
+      <AutoScrollToggle />
     </>
   );
 }
