@@ -6,6 +6,7 @@ import Lenis from 'lenis';
 
 import { ScrollTrigger, gsap } from '@/animations/gsap';
 import usePrefersReducedMotion from '@/hooks/usePrefersReducedMotion';
+import { isAutoplayRequested, startIdleAutoScroll } from '@/lib/idleAutoScroll';
 
 interface SmoothScrollProviderProps {
   children: ReactNode;
@@ -29,7 +30,11 @@ export default function SmoothScrollProvider({ children }: SmoothScrollProviderP
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
+    // ?autoplay 로 열었을 때만 손대지 않으면 자동으로 내려간다
+    const stopAutoScroll = isAutoplayRequested() ? startIdleAutoScroll(lenis) : undefined;
+
     return () => {
+      stopAutoScroll?.();
       gsap.ticker.remove(tick);
       lenis.destroy();
     };
